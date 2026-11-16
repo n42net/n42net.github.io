@@ -83,7 +83,7 @@
           ['Public news API', 'Breaking news every minute, regional news every 15 minutes'],
           ['Detect what is new', 'Remembers what was already reported. After a restart, up to 6 hours are caught up'],
           ['Check keywords', 'Watchers per German state, optionally only for words like “Warnstreik” or “S-Bahn”'],
-          ['In HA', 'Event, “breaking news active”, latest item, items in the last 24 hours'],
+          ['In HA', 'Event, “breaking news active”, latest item, the last five as a list with thumbnails, items in the last 24 hours'],
           ['What for', 'Push notification, announcement, light signal. Blueprints included']
         ],
         hood: [
@@ -125,14 +125,15 @@
           ['Record consumption per quarter hour', 'If the meter drops out, the gap is booked later'],
           ['Run every tariff', 'Fixed price, dynamic, Modul 3, standing charges, credit per year (e.g. Modul 1), price changes from a date'],
           ['Compare', 'Difference to the current tariff and cheapest tariff so far'],
-          ['In HA', 'Cost per tariff, savings from PV and battery with payback, own card, report also for the time before setup'],
-          ['What for', 'Decide whether switching tariffs pays off']
+          ['In HA', 'Cost per tariff, savings from PV and battery with payback, battery simulation, own card, report also for the time before setup'],
+          ['What for', 'Decide whether switching tariffs or a (bigger) battery pays off']
         ],
         hood: [
           ['History, not sums', 'Consumption and every price seen are kept per quarter hour, 96 values a day. All tariffs are recalculated at startup, so a new tariff also applies retroactively.'],
           ['Tariffs as config subentries', 'Each tariff is a subentry. A change reloads the entry and recalculates the history.'],
           ['Modul 3 under § 14a EnWG', 'Time-variable grid fees with low and high rate per quarter, layered on top of an exchange-price or fixed-price tariff.'],
           ['Look back', 'Consumption from the hourly long-term statistics, exchange prices from SMARD.de, only on explicit action.'],
+          ['Simulate battery', 'An imagined battery charges hour by hour from the measured PV surplus and covers what the PV cannot, limited by size, power and loss per cycle. An existing battery is taken out first; with a dynamic tariff it can also charge from the grid. Result per tariff and size: savings, full cycles and the purchase price up to which it pays off.'],
           ['Core from Einspeisewacht', 'Time grid, prices and meters come from its booking core, copied and independent since.']
         ],
         not: '<b>Same behaviour assumed.</b> Anyone with a dynamic tariff who shifts consumption to cheap hours saves more than the comparison shows.',
@@ -142,20 +143,21 @@
         tagline: 'Every kilowatt-hour. Every cycle.', short: 'Health check for heat pumps',
         q: 'How efficient is my heat pump really?',
         flow: [
-          ['What the heat pump provides', 'Entities from EMS-ESP, Bosch HomeCom or one of the beta templates'],
+          ['What the heat pump provides', 'Entities from EMS-ESP, Bosch HomeCom, Daikin, Lambda, HeishaMon, ViCare or one of the beta templates'],
           ['Map', 'The template finds heat and power meters, compressor and operating mode by itself'],
           ['Detect runs', 'Compressor runs, defrosts and standby kept apart'],
           ['Calculate', 'Performance factor = total heat ÷ total electricity, per mode and period'],
-          ['In HA', 'Performance factors, Carnot efficiency, cycles, heating load, costs and gas comparison, health check, own cards'],
-          ['What for', 'Notice when efficiency drops or the backup heater runs needlessly']
+          ['In HA', 'Performance factors, Carnot efficiency, cycles, heating load, costs and gas comparison, health check, heating curve check, own cards, blueprint “Report a finding”'],
+          ['What for', 'Notice when efficiency drops, the backup heater runs needlessly or the heating curve could be lower']
         ],
         hood: [
-          ['Templates as data', 'Which entity is which signal, and what each state value means, lives in templates. Tested for EMS-ESP, Bosch HomeCom, Daikin (P1P2MQTT), Lambda, Panasonic Aquarea (HeishaMon) and Viessmann, beta templates for Luxtronik, Stiebel ISG, iDM, Mitsubishi Ecodan, Vaillant, Waterkotte, Buderus (MX300/MX400) and Bosch/Buderus Home Comfort.'],
+          ['Templates as data', 'Which entity is which signal, and what each state value means, lives in templates. Tested for EMS-ESP, Bosch HomeCom, Daikin (P1P2MQTT), Lambda, Panasonic Aquarea (HeishaMon) and Viessmann, beta templates for Luxtronik, Stiebel ISG, iDM, Mitsubishi Ecodan, Vaillant, Waterkotte, Buderus (MX300/MX400), Bosch/Buderus Home Comfort and EMS-ESP hybrid systems (HM200).'],
           ['Standby separated', 'Power drawn while the compressor stands still does not count towards the per-mode factor, but does towards the overall seasonal factor. Method as in the Fraunhofer ISE field test, system boundary named after SEPEMO.'],
           ['Look back from statistics', 'At setup, the current season is read from long-term statistics. Performance curve and health check compare periods with the same method.'],
           ['Analysis', 'Performance curve over outdoor temperature, heating load in W/K with heating limit, degree days, run time and cycling per outdoor temperature (“runs continuously below”, “short runs from”), plus starts per year: counted over 12 months or projected with the heating days.'],
           ['Carnot efficiency', 'Performance factor divided by the best possible one (Carnot) at the same temperatures. Takes weather and heating curve out and compares the winter with the Fraunhofer ISE field test (air/water 0.32 to 0.44). Also backwards from long-term statistics. Built on it: what a heating curve 1, 2 or 3 K lower would have saved in electricity and euros, and what hot water 2 K colder would save.'],
-          ['Gas mode', 'Separate entry type for gas boilers before switching: heating load from gas consumption.']
+          ['Heating curve check', 'Rooms join via their areas: temperature minus setpoint and valve opening every minute, as a daily mean in the diary. Per outdoor temperature band the room with the most open valve counts, as a heating engineer would do it: if all rooms hold their setpoint while even that valve is throttling, the heating curve could be lower. Valves are read from Homematic IP, Netatmo, Uponor, Zigbee, Z-Wave and others.'],
+          ['Gas and oil mode', 'Separate entry type for gas or oil boilers before switching: heating load, heating limit and hot water share from consumption.']
         ],
         not: '<b>Reads only, never controls.</b> A guide, not a professional diagnosis. The values are only as good as the heat pump’s meters.',
         sig: 'Compressor power'

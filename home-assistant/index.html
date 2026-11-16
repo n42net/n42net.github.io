@@ -705,7 +705,7 @@ footer .mono { font-size: 0.76rem; color: var(--dim); }
         ['Öffentliche Nachrichten-API', 'Eilmeldungen jede Minute, Regionalnachrichten alle 15 Minuten'],
         ['Neues erkennen', 'Merkt sich, was schon gemeldet wurde. Nach einem Neustart wird bis zu 6 Stunden nachgereicht'],
         ['Stichworte prüfen', 'Wächter je Bundesland, auf Wunsch nur mit Wörtern wie „Warnstreik“ oder „S-Bahn“'],
-        ['In HA', 'Ereignis, „Eilmeldung aktiv“, letzte Meldung, Meldungen der letzten 24 Stunden'],
+        ['In HA', 'Ereignis, „Eilmeldung aktiv“, letzte Meldung, die letzten fünf als Liste mit Vorschaubild, Meldungen der letzten 24 Stunden'],
         ['Wofür', 'Push-Nachricht, Ansage, Lichtsignal. Blueprints liegen bei']
       ],
       hood: [
@@ -747,14 +747,15 @@ footer .mono { font-size: 0.76rem; color: var(--dim); }
         ['Verbrauch je Viertelstunde merken', 'Fällt der Zähler aus, wird die Lücke nachgebucht'],
         ['Jeden Tarif durchrechnen', 'Festpreis, dynamisch, Modul 3, Grundpreise, Gutschrift pro Jahr (z. B. Modul 1), Preisänderungen ab einem Datum'],
         ['Vergleichen', 'Differenz zum aktuellen Tarif und günstigster Tarif bisher'],
-        ['In HA', 'Kosten je Tarif, Ersparnis durch PV und Speicher mit Amortisation, eigene Karte, Bericht auch für die Zeit vor der Einrichtung'],
-        ['Wofür', 'Entscheiden, ob sich ein Tarifwechsel lohnt']
+        ['In HA', 'Kosten je Tarif, Ersparnis durch PV und Speicher mit Amortisation, Speicher simulieren, eigene Karte, Bericht auch für die Zeit vor der Einrichtung'],
+        ['Wofür', 'Entscheiden, ob sich ein Tarifwechsel oder ein (größerer) Speicher lohnt']
       ],
       hood: [
         ['Verlauf statt Summen', 'Verbrauch und jeder gesehene Preis liegen je Viertelstunde vor, 96 Werte je Tag. Beim Start werden alle Tarife neu gerechnet, deshalb gilt ein neuer Tarif auch rückwirkend.'],
         ['Tarife als Config-Subentries', 'Jeder Tarif ist ein Untereintrag. Eine Änderung lädt den Eintrag neu und rechnet den Verlauf durch.'],
         ['Modul 3 nach § 14a EnWG', 'Zeitvariable Netzentgelte mit Niedrig- und Hochtarif je Quartal, auf einen Börsen- oder Festpreistarif aufgesetzt.'],
         ['Rückblick', 'Verbrauch aus den Stundenwerten der Langzeitstatistik, Börsenpreise von SMARD.de, nur auf ausdrückliche Aktion.'],
+        ['Speicher simulieren', 'Ein gedachter Speicher lädt Stunde für Stunde aus dem gemessenen PV-Überschuss und deckt, was die PV nicht schafft, begrenzt durch Größe, Leistung und Verlust je Zyklus. Ein vorhandener Speicher wird vorher herausgerechnet, mit dynamischem Tarif lädt er auf Wunsch auch aus dem Netz. Ergebnis je Tarif und Größe: Ersparnis, Vollzyklen und der Kaufpreis, bis zu dem er sich bezahlt macht.'],
         ['Kern aus der Einspeisewacht', 'Zeitraster, Preise und Zähler stammen aus deren Buchungskern, kopiert und seitdem eigenständig.']
       ],
       not: '<b>Gleiches Verhalten unterstellt.</b> Wer mit dynamischem Tarif Verbrauch in billige Stunden schiebt, spart mehr, als der Vergleich zeigt.',
@@ -764,20 +765,21 @@ footer .mono { font-size: 0.76rem; color: var(--dim); }
       name: 'waermewacht', k: 'ww', title: 'Wärmewacht', tagline: 'Jede Kilowattstunde. Jeder Takt.', short: 'Gesundheits-Check für Wärmepumpen',
       q: 'Wie effizient arbeitet meine Wärmepumpe wirklich?',
       flow: [
-        ['Was die Wärmepumpe liefert', 'Entitäten aus EMS-ESP, Bosch HomeCom oder einer der Beta-Vorlagen'],
+        ['Was die Wärmepumpe liefert', 'Entitäten aus EMS-ESP, Bosch HomeCom, Daikin, Lambda, HeishaMon, ViCare oder einer der Beta-Vorlagen'],
         ['Zuordnen', 'Die Vorlage findet Wärme- und Stromzähler, Kompressor und Betriebsart selbst'],
         ['Läufe erkennen', 'Kompressorläufe, Abtauungen und Stillstand getrennt'],
         ['Rechnen', 'Arbeitszahl = Summe Wärme ÷ Summe Strom, je Betriebsart und Zeitraum'],
-        ['In HA', 'Arbeitszahlen, Gütegrad, Takte, Heizlast, Kosten und Gasvergleich, Gesundheits-Check, eigene Karten'],
-        ['Wofür', 'Merken, wenn die Effizienz sinkt oder der Heizstab unnötig läuft']
+        ['In HA', 'Arbeitszahlen, Gütegrad, Takte, Heizlast, Kosten und Gasvergleich, Gesundheits-Check, Heizkurve prüfen, eigene Karten, Blueprint „Befund melden“'],
+        ['Wofür', 'Merken, wenn die Effizienz sinkt, der Heizstab unnötig läuft oder die Heizkurve tiefer könnte']
       ],
       hood: [
-        ['Vorlagen als Daten', 'Welche Entität welches Signal ist und welcher Zustandswert was bedeutet, steht in Vorlagen. Erprobt für EMS-ESP, Bosch HomeCom, Daikin (P1P2MQTT), Lambda, Panasonic Aquarea (HeishaMon) und Viessmann, Beta-Vorlagen für Luxtronik, Stiebel ISG, iDM, Mitsubishi Ecodan, Vaillant, Waterkotte, Buderus (MX300/MX400) und Bosch/Buderus Home Comfort.'],
+        ['Vorlagen als Daten', 'Welche Entität welches Signal ist und welcher Zustandswert was bedeutet, steht in Vorlagen. Erprobt für EMS-ESP, Bosch HomeCom, Daikin (P1P2MQTT), Lambda, Panasonic Aquarea (HeishaMon) und Viessmann, Beta-Vorlagen für Luxtronik, Stiebel ISG, iDM, Mitsubishi Ecodan, Vaillant, Waterkotte, Buderus (MX300/MX400), Bosch/Buderus Home Comfort und EMS-ESP-Hybridanlagen (HM200).'],
         ['Stillstand abgetrennt', 'Strom bei stehendem Kompressor zählt nicht in die Arbeitszahl je Betriebsart, wohl aber in die Gesamt-JAZ. Vorgehen wie im Feldtest des Fraunhofer ISE, Bilanzgrenze nach SEPEMO benannt.'],
         ['Rückblick aus der Statistik', 'Beim Einrichten wird die laufende Saison aus der Langzeitstatistik gelesen. Kennlinie und Gesundheits-Check vergleichen Zeiträume mit derselben Methode.'],
         ['Analyse', 'AZ-Kennlinie über der Außentemperatur, Heizlast in W/K mit Heizgrenze, Gradtage, Laufzeit und Takten je Außentemperatur („läuft durch unter“, „Kurzläufe ab“), dazu Starts pro Jahr: gezählt über 12 Monate oder mit den Heiztagen hochgerechnet.'],
         ['Gütegrad', 'Arbeitszahl geteilt durch die bestmögliche (Carnot) bei denselben Temperaturen. Nimmt Wetter und Heizkurve heraus und vergleicht den Winter mit dem Feldtest des Fraunhofer ISE (Luft/Wasser 0,32 bis 0,44). Auch rückwirkend aus der Langzeitstatistik. Darauf aufbauend: was eine um 1, 2 oder 3 K tiefere Heizkurve an Strom und Euro gespart hätte, und was ein 2 K kälteres Warmwasser sparen würde.'],
-        ['Gas-Modus', 'Eigener Eintragstyp für Gasheizungen vor dem Umstieg: Heizlast aus dem Gasverbrauch.']
+        ['Heizkurve prüfen', 'Räume kommen über ihre Bereiche dazu: Temperatur minus Soll und Ventilöffnung jede Minute, als Tagesmittel im Tagebuch. Je Band der Außentemperatur zählt der Raum mit dem am weitesten offenen Ventil, wie beim Heizungsbauer: Halten alle Räume ihr Soll, obwohl selbst dieses Ventil drosselt, könnte die Heizkurve tiefer. Ventile liest Wärmewacht unter anderem von Homematic IP, Netatmo, Uponor, Zigbee und Z-Wave.'],
+        ['Gas- und Öl-Modus', 'Eigener Eintragstyp für Gas- oder Ölheizungen vor dem Umstieg: Heizlast, Heizgrenze und Warmwasseranteil aus dem Verbrauch.']
       ],
       not: '<b>Liest nur, steuert nie.</b> Eine Orientierung, keine Fachdiagnose. Die Werte sind so gut wie die Zähler der Wärmepumpe.',
       sig: 'Verdichterleistung'
