@@ -123,7 +123,7 @@
         flow: [
           ['Meter and prices', 'Grid consumption meter and price sensors. SMARD.de for looking back'],
           ['Record consumption per quarter hour', 'If the meter drops out, the gap is booked later'],
-          ['Run every tariff', 'Fixed price, dynamic, Modul 3, standing charges, credit per year (e.g. Modul 1), price changes from a date'],
+          ['Run every tariff', 'Fixed price, time-of-use (e.g. Octopus Heat, HT/NT), dynamic, Modul 3, standing charges, credit per year (e.g. Modul 1), price changes from a date'],
           ['Compare', 'Difference to the current tariff and cheapest tariff so far'],
           ['In HA', 'Cost per tariff, savings from PV and battery with payback, battery simulation, own card, report also for the time before setup'],
           ['What for', 'Decide whether switching tariffs or a (bigger) battery pays off']
